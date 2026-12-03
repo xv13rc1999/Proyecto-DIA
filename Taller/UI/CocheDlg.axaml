@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="480" SizeToContent="Height"
+        MinWidth="400"
+        CanResize="False"
+        x:Class="Taller.UI.CocheDlg"
+        Title="Coche">
+
+    <StackPanel Margin="10">
+        <DockPanel Margin="5">
+            <Label DockPanel.Dock="Left" Content="Matrícula:" Width="80" VerticalAlignment="Center" />
+            <TextBox Name="EdMatricula" PlaceholderText="1234BCD" />
+        </DockPanel>
+
+        <DockPanel Margin="5">
+            <Label DockPanel.Dock="Left" Content="Marca:" Width="80" VerticalAlignment="Center" />
+            <TextBox Name="EdMarca" />
+        </DockPanel>
+
+        <DockPanel Margin="5">
+            <Label DockPanel.Dock="Left" Content="Modelo:" Width="80" VerticalAlignment="Center" />
+            <TextBox Name="EdModelo" />
+        </DockPanel>
+
+        <TextBlock Name="TbError" Margin="10,5" Foreground="Red" TextWrapping="Wrap" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
+            <Button Name="BtCancelar" Content="Cancelar" Margin="5" />
+            <Button Name="BtGuardar" Content="Guardar" Margin="5" IsDefault="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

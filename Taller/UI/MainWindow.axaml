@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="420" Height="440"
+        MinWidth="360" MinHeight="420"
+        x:Class="Taller.UI.MainWindow"
+        Title="Gestión del taller">
+
+    <DockPanel>
+
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Archivo">
+                <MenuItem Header="_Guardar" Name="OpGuardar" />
+                <Separator />
+                <MenuItem Header="_Salir" Name="OpSalir" />
+            </MenuItem>
+            <MenuItem Header="_Gestión">
+                <MenuItem Header="_Clientes" Name="OpClientes" />
+                <MenuItem Header="C_oches" Name="OpCoches" />
+                <MenuItem Header="_Personal" Name="OpPersonal" />
+                <MenuItem Header="_Reparaciones" Name="OpReparaciones" />
+            </MenuItem>
+            <MenuItem Header="G_ráficos">
+                <MenuItem Header="_Estadísticas" Name="OpEstadisticas" />
+            </MenuItem>
+        </Menu>
+
+        <Label DockPanel.Dock="Bottom" Name="LblResumen" Margin="5" />
+
+        <StackPanel Margin="30,10" VerticalAlignment="Center">
+            <Button Name="BtClientes" Content="Clientes" Margin="5" Padding="10"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            <Button Name="BtCoches" Content="Coches" Margin="5" Padding="10"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            <Button Name="BtPersonal" Content="Personal" Margin="5" Padding="10"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            <Button Name="BtReparaciones" Content="Reparaciones" Margin="5" Padding="10"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            <Button Name="BtEstadisticas" Content="Estadísticas" Margin="5,20,5,5" Padding="10"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+        </StackPanel>
+
+    </DockPanel>
+</Window>

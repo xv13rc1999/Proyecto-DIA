@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Taller>
+  <Clientes>
+    <Cliente>
+      <Dni>11111111H</Dni>
+      <Nombre>Ana Pérez López</Nombre>
+      <Email>ana@correo.com</Email>
+    </Cliente>
+    <Cliente>
+      <Dni>22222222J</Dni>
+      <Nombre>Brais Otero Vila</Nombre>
+      <Email>brais@correo.com</Email>
+    </Cliente>
+    <Cliente>
+      <Dni>33333333P</Dni>
+      <Nombre>Carmen Rial Souto</Nombre>
+      <Email>carmen@uvigo.gal</Email>
+    </Cliente>
+    <Cliente>
+      <Dni>44444444A</Dni>
+      <Nombre>David Pérez Gil</Nombre>
+      <Email>david@correo.com</Email>
+    </Cliente>
+    <Cliente>
+      <Dni>55555555K</Dni>
+      <Nombre>Elena Castro Mato</Nombre>
+      <Email>elena@uvigo.gal</Email>
+    </Cliente>
+  </Clientes>
+  <Personal>
+    <ArrayOfPersonalAsignadoDTO xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <PersonalAsignadoDTO>
+        <Dni>90000001N</Dni>
+        <Nombre>Xoán Fernández</Nombre>
+        <Email>xoan@taller.com</Email>
+        <ReparacionesAsignadas />
+      </PersonalAsignadoDTO>
+      <PersonalAsignadoDTO>
+        <Dni>90000002J</Dni>
+        <Nombre>Lucía Martínez</Nombre>
+        <Email>lucia@taller.com</Email>
+        <ReparacionesAsignadas />
+      </PersonalAsignadoDTO>
+      <PersonalAsignadoDTO>
+        <Dni>90000003Z</Dni>
+        <Nombre>Manuel Iglesias</Nombre>
+        <Email>manuel@taller.com</Email>
+        <ReparacionesAsignadas />
+      </PersonalAsignadoDTO>
+    </ArrayOfPersonalAsignadoDTO>
+  </Personal>
+  <coches>
+    <coche matricula="1234BCD">
+      <marca>Seat</marca>
+      <modelo>Ibiza</modelo>
+    </coche>
+    <coche matricula="5678FGH">
+      <marca>Renault</marca>
+      <modelo>Clio</modelo>
+    </coche>
+    <coche matricula="9012JKL">
+      <marca>Toyota</marca>
+      <modelo>Corolla</modelo>
+    </coche>
+    <coche matricula="PO1234AB">
+      <marca>Citroën</marca>
+      <modelo>ZX</modelo>
+    </coche>
+  </coches>
+  <Reparaciones>
+    <ArrayOfReparacion xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <Reparacion>
+        <Id>1</Id>
+        <DniTrabajador>90000001N</DniTrabajador>
+        <DniCliente>11111111H</DniCliente>
+        <Asunto>Cambio de aceite</Asunto>
+        <FechaInicial>2025-03-10T00:00:00</FechaInicial>
+        <FechaFinal>2025-03-10T00:00:00</FechaFinal>
+        <Notas>Aceite 5W30</Notas>
+        <Estado>Terminada</Estado>
+      </Reparacion>
+      <Reparacion>
+        <Id>2</Id>
+        <DniTrabajador>90000002J</DniTrabajador>
+        <DniCliente>22222222J</DniCliente>
+        <Asunto>Frenos delanteros</Asunto>
+        <FechaInicial>2025-06-02T00:00:00</FechaInicial>
+        <FechaFinal>2025-06-04T00:00:00</FechaFinal>
+        <Notas>Pastillas y discos</Notas>
+        <Estado>Terminada</Estado>
+      </Reparacion>
+      <Reparacion>
+        <Id>3</Id>
+        <DniTrabajador>90000001N</DniTrabajador>
+        <DniCliente>33333333P</DniCliente>
+        <Asunto>Revisión ITV</Asunto>
+        <FechaInicial>2025-11-20T00:00:00</FechaInicial>
+        <FechaFinal>2025-11-21T00:00:00</FechaFinal>
+        <Notas />
+        <Estado>Terminada</Estado>
+      </Reparacion>
+      <Reparacion>
+        <Id>4</Id>
+        <DniTrabajador>90000003Z</DniTrabajador>
+        <DniCliente>11111111H</DniCliente>
+        <Asunto>Embrague</Asunto>
+        <FechaInicial>2026-01-15T00:00:00</FechaInicial>
+        <FechaFinal>2026-01-22T00:00:00</FechaFinal>
+        <Notas>Kit completo</Notas>
+        <Estado>Terminada</Estado>
+      </Reparacion>
+      <Reparacion>
+        <Id>5</Id>
+        <DniTrabajador>90000002J</DniTrabajador>
+        <DniCliente>44444444A</DniCliente>
+        <Asunto>Cambio de neumáticos</Asunto>
+        <FechaInicial>2026-05-05T00:00:00</FechaInicial>
+        <FechaFinal>2026-05-05T00:00:00</FechaFinal>
+        <Notas>4 neumáticos de invierno</Notas>
+        <Estado>Terminada</Estado>
+      </Reparacion>
+      <Reparacion>
+        <Id>6</Id>
+        <DniTrabajador>90000003Z</DniTrabajador>
+        <DniCliente>55555555K</DniCliente>
+        <Asunto>Ruido en la dirección</Asunto>
+        <FechaInicial>2026-09-28T00:00:00</FechaInicial>
+        <FechaFinal xsi:nil="true" />
+        <Notas>Pendiente de pieza</Notas>
+        <Estado>Pendiente</Estado>
+      </Reparacion>
+      <Reparacion>
+        <Id>7</Id>
+        <DniTrabajador>90000001N</DniTrabajador>
+        <DniCliente>22222222J</DniCliente>
+        <Asunto>Batería</Asunto>
+        <FechaInicial>2026-10-14T00:00:00</FechaInicial>
+        <FechaFinal xsi:nil="true" />
+        <Notas>No arranca en frío</Notas>
+        <Estado>Pendiente</Estado>
+      </Reparacion>
+      <Reparacion>
+        <Id>8</Id>
+        <DniTrabajador>90000002J</DniTrabajador>
+        <DniCliente>11111111H</DniCliente>
+        <Asunto>Aire acondicionado</Asunto>
+        <FechaInicial>2026-10-19T00:00:00</FechaInicial>
+        <FechaFinal xsi:nil="true" />
+        <Notas>Recarga de gas</Notas>
+        <Estado>Pendiente</Estado>
+      </Reparacion>
+    </ArrayOfReparacion>
+  </Reparaciones>
+</Taller>

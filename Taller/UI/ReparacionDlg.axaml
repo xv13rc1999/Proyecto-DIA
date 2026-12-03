@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="520" SizeToContent="Height"
+        MinWidth="440"
+        CanResize="False"
+        x:Class="Taller.UI.ReparacionDlg"
+        Title="Reparación">
+
+    <StackPanel Margin="10">
+        <DockPanel Margin="5">
+            <Label DockPanel.Dock="Left" Content="Cliente:" Width="100" VerticalAlignment="Center" />
+            <ComboBox Name="CbCliente" HorizontalAlignment="Stretch" />
+        </DockPanel>
+
+        <DockPanel Margin="5">
+            <Label DockPanel.Dock="Left" Content="Trabajador:" Width="100" VerticalAlignment="Center" />
+            <ComboBox Name="CbEmpleado" HorizontalAlignment="Stretch" />
+        </DockPanel>
+
+        <DockPanel Margin="5">
+            <Label DockPanel.Dock="Left" Content="Asunto:" Width="100" VerticalAlignment="Center" />
+            <TextBox Name="EdAsunto" />
+        </DockPanel>
+
+        <DockPanel Margin="5">
+            <Label DockPanel.Dock="Left" Content="Estado:" Width="100" VerticalAlignment="Center" />
+            <ComboBox Name="CbEstado" SelectedIndex="0" Width="160" HorizontalAlignment="Left">
+                <ComboBoxItem>Pendiente</ComboBoxItem>
+                <ComboBoxItem>Terminada</ComboBoxItem>
+                <ComboBoxItem>Otro</ComboBoxItem>
+            </ComboBox>
+        </DockPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="5">
+            <Label Content="Inicio:" Width="100" VerticalAlignment="Center" />
+            <CalendarDatePicker Name="DpInicio" />
+            <Label Content="Fin:" Margin="15,0,5,0" VerticalAlignment="Center" />
+            <CalendarDatePicker Name="DpFin" />
+        </StackPanel>
+        <TextBlock Margin="110,0,5,5" FontSize="12" Foreground="Gray"
+                   Text="Deja el fin vacío si la reparación no ha terminado." />
+
+        <DockPanel Margin="5">
+            <Label DockPanel.Dock="Left" Content="Notas:" Width="100" />
+            <TextBox Name="EdNotas" Height="70" AcceptsReturn="True" TextWrapping="Wrap" />
+        </DockPanel>
+
+        <TextBlock Name="TbError" Margin="10,5" Foreground="Red" TextWrapping="Wrap" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
+            <Button Name="BtCancelar" Content="Cancelar" Margin="5" />
+            <Button Name="BtGuardar" Content="Guardar" Margin="5" />
+        </StackPanel>
+    </StackPanel>
+</Window>
