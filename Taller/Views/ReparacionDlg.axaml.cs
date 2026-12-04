@@ -1,11 +1,11 @@
-namespace Taller.UI {
+namespace TallerApp {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using Avalonia.Controls;
     using Avalonia.Markup.Xaml;
 
-    using Core;
+    using Taller.Core;
     using Proyecto.Core.Models;
     using Proyecto.Core.Models.Enum;
 

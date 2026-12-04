@@ -1,9 +1,9 @@
-namespace Taller.UI {
+namespace TallerApp {
     using System;
     using Avalonia.Controls;
     using Avalonia.Markup.Xaml;
 
-    using Core.Coches;
+    using Taller.Core.Coches;
 
 
     /// <summary>

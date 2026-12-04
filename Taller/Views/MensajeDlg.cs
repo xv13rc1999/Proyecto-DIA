@@ -1,4 +1,4 @@
-namespace Taller.UI {
+namespace TallerApp {
     using System.Threading.Tasks;
     using Avalonia;
     using Avalonia.Controls;

@@ -3,7 +3,9 @@
         Width="480" SizeToContent="Height"
         MinWidth="400"
         CanResize="False"
-        x:Class="Taller.UI.PersonaDlg"
+        x:Class="TallerApp.PersonaDlg"
+        Background="{DynamicResource FondoPagina}"
+        FontFamily="Segoe UI, Arial, sans-serif"
         Title="Persona">
 
     <StackPanel Margin="10">
@@ -22,11 +24,11 @@
             <TextBox Name="EdEmail" PlaceholderText="nombre@correo.com" />
         </DockPanel>
 
-        <TextBlock Name="TbError" Margin="10,5" Foreground="Red" TextWrapping="Wrap" />
+        <TextBlock Name="TbError" Margin="10,5" Foreground="{DynamicResource TextoError}" TextWrapping="Wrap" />
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
-            <Button Name="BtCancelar" Content="Cancelar" Margin="5" />
-            <Button Name="BtGuardar" Content="Guardar" Margin="5" IsDefault="True" />
+            <Button Name="BtCancelar" Content="Cancelar" Margin="5" Background="#64748B" Foreground="White" FontWeight="SemiBold" Padding="15,8" CornerRadius="6" />
+            <Button Name="BtGuardar" Content="Guardar" Margin="5" IsDefault="True" Background="#3B82F6" Foreground="White" FontWeight="SemiBold" Padding="15,8" CornerRadius="6" />
         </StackPanel>
     </StackPanel>
 </Window>

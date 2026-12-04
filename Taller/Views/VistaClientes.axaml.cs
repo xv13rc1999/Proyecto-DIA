@@ -1,12 +1,12 @@
-namespace Taller.UI {
+namespace TallerApp {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using Avalonia.Controls;
     using Avalonia.Markup.Xaml;
 
-    using Core;
-    using Core.Busquedas;
+    using Taller.Core;
+    using Taller.Core.Busquedas;
     using Proyecto.Core.Models;
     using Proyecto.Core.Services;
     using EstadoDeLaReparacion = Proyecto.Core.Models.Enum.EstadoReparacion;
@@ -16,23 +16,25 @@ namespace Taller.UI {
     /// Gestión de clientes: altas, bajas y modificaciones, con la búsqueda
     /// integrada encima de la tabla (parte de Búsquedas).
     /// Al seleccionar un cliente se ven sus reparaciones, y se le puede
-    /// crear una nueva sin tener que buscarlo otra vez en otra ventana.
+    /// crear una nueva sin tener que buscarlo otra vez en otra vista.
     /// </summary>
-    public partial class ClientesWindow: Window {
+    public partial class VistaClientes: UserControl {
         /// <summary>Constructor sin parámetros, exigido por Avalonia.</summary>
-        public ClientesWindow()
-            : this( new RegistroClientes(), new ContenedorDatos(), new GestorReparaciones( new List<Reparacion>() ) )
+        public VistaClientes()
+            : this( new RegistroClientes(), new ContenedorDatos(), new GestorReparaciones( new List<Reparacion>() ), () => { } )
         {
         }
 
-        /// <summary>Crea la ventana sobre los datos de las partes de la fase 1.</summary>
+        /// <summary>Crea la vista sobre los datos de las partes de la fase 1.</summary>
         /// <param name="clientes">Los clientes (parte de Clientes).</param>
         /// <param name="personal">El personal (parte de Personal).</param>
         /// <param name="reparaciones">Las reparaciones (parte de Reparaciones).</param>
-        public ClientesWindow(RegistroClientes clientes, ContenedorDatos personal, GestorReparaciones reparaciones)
+        /// <param name="alCambiar">Lo que hay que hacer cuando cambian los datos.</param>
+        public VistaClientes(RegistroClientes clientes, ContenedorDatos personal, GestorReparaciones reparaciones, Action alCambiar)
         {
             InitializeComponent();
 
+            this.alCambiar = alCambiar;
             this.clientes = clientes;
             this.personal = personal;
             this.reparaciones = reparaciones;
@@ -44,11 +46,6 @@ namespace Taller.UI {
 
             var dtClientes = this.GetControl<DataGrid>( "DtClientes" );
 
-            this.GetControl<MenuItem>( "OpNuevo" ).Click += (_, _) => this.OnNuevo();
-            this.GetControl<MenuItem>( "OpModificar" ).Click += (_, _) => this.OnModificar();
-            this.GetControl<MenuItem>( "OpEliminar" ).Click += (_, _) => this.OnEliminar();
-            this.GetControl<MenuItem>( "OpNuevaReparacion" ).Click += (_, _) => this.OnNuevaReparacion();
-            this.GetControl<MenuItem>( "OpCerrar" ).Click += (_, _) => this.Close();
             this.GetControl<Button>( "BtNuevo" ).Click += (_, _) => this.OnNuevo();
             this.GetControl<Button>( "BtModificar" ).Click += (_, _) => this.OnModificar();
             this.GetControl<Button>( "BtEliminar" ).Click += (_, _) => this.OnEliminar();
@@ -60,12 +57,17 @@ namespace Taller.UI {
             this.ActualizaClientes( null );
         }
 
-        /// <summary>Carga el XAML y centra la ventana sobre la principal.</summary>
+        /// <summary>Carga el XAML.</summary>
         void InitializeComponent()
         {
-            this.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             AvaloniaXamlLoader.Load( this );
         }
+
+        /// <summary>
+        /// Obtiene la ventana principal, en la que está incrustada esta vista:
+        /// los diálogos se abren sobre ella.
+        /// </summary>
+        Window Ventana => (Window) TopLevel.GetTopLevel( this )!;
 
         /// <summary>Obtiene el cliente seleccionado en la tabla, o null.</summary>
         Cliente? ClienteSeleccionado => this.GetControl<DataGrid>( "DtClientes" ).SelectedItem as Cliente;
@@ -76,7 +78,7 @@ namespace Taller.UI {
             var dlg = new PersonaDlg( "Nuevo cliente", null, "", "",
                                       dni => this.clientes.All.Any( c => c.Dni == dni ) );
 
-            await dlg.ShowDialog( this );
+            await dlg.ShowDialog( this.Ventana );
 
             if ( dlg.Aceptado ) {
                 var cliente = new Cliente( dlg.Dni, dlg.Nombre, dlg.Email );
@@ -98,7 +100,7 @@ namespace Taller.UI {
             }
 
             var dlg = new PersonaDlg( "Modificar cliente", cliente.Dni, cliente.Nombre, cliente.Email, _ => false );
-            await dlg.ShowDialog( this );
+            await dlg.ShowDialog( this.Ventana );
 
             if ( dlg.Aceptado ) {
                 // Se modifica el mismo objeto: sus reparaciones ven el cambio
@@ -122,12 +124,12 @@ namespace Taller.UI {
             int numReparaciones = this.ReparacionesDe( cliente ).Count;
 
             if ( numReparaciones > 0 ) {
-                await MensajeDlg.Avisa( this, "No se puede eliminar",
+                await MensajeDlg.Avisa( this.Ventana, "No se puede eliminar",
                                         $"{cliente.Nombre} tiene {numReparaciones} reparación(es): elimínalas antes." );
                 return;
             }
 
-            if ( await MensajeDlg.Pregunta( this, "Eliminar cliente",
+            if ( await MensajeDlg.Pregunta( this.Ventana, "Eliminar cliente",
                                             $"¿Eliminar a {cliente.Nombre} ({cliente.Dni})?" ) )
             {
                 this.clientes.Remove( cliente );
@@ -147,7 +149,7 @@ namespace Taller.UI {
             }
 
             var dlg = new ReparacionDlg( this.clientes, this.personal, null, cliente );
-            await dlg.ShowDialog( this );
+            await dlg.ShowDialog( this.Ventana );
 
             if ( dlg.Aceptado ) {
                 this.reparaciones.Alta( dlg.CreaReparacion() );
@@ -228,11 +230,15 @@ namespace Taller.UI {
             this.ActualizaClientes( null );
         }
 
-        /// <summary>Muestra un mensaje en la barra inferior.</summary>
+        /// <summary>
+        /// Muestra un mensaje en la barra inferior y avisa a la ventana principal,
+        /// porque los datos pueden haber cambiado.
+        /// </summary>
         /// <param name="mensaje">El mensaje.</param>
         void Informa(string mensaje)
         {
             this.GetControl<Label>( "LblInfo" ).Content = mensaje;
+            this.alCambiar();
         }
 
         /// <summary>Los clientes (parte de Clientes).</summary>
@@ -244,6 +250,7 @@ namespace Taller.UI {
         /// <summary>Las reparaciones (parte de Reparaciones).</summary>
         readonly GestorReparaciones reparaciones;
 
-
+        /// <summary>Lo que hay que hacer cuando cambian los datos (actualizar el resumen).</summary>
+        readonly Action alCambiar;
     }
 }

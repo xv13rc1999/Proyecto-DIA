@@ -1,12 +1,13 @@
-namespace Taller.UI {
+namespace TallerApp {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using Avalonia.Controls;
     using Avalonia.Markup.Xaml;
 
-    using Core;
-    using Core.Busquedas;
-    using Utils;
+    using Taller.Core;
+    using Taller.Core.Busquedas;
+    using Taller.Utils;
     using Proyecto.Core.Models;
     using Proyecto.Core.Services;
     using EstadoDeLaReparacion = Proyecto.Core.Models.Enum.EstadoReparacion;
@@ -19,21 +20,23 @@ namespace Taller.UI {
     /// Al seleccionar un empleado se ven sus reparaciones asignadas (sus tickets),
     /// que es la consulta que pide el enunciado.
     /// </summary>
-    public partial class PersonalWindow: Window {
+    public partial class VistaPersonal: UserControl {
         /// <summary>Constructor sin parámetros, exigido por Avalonia.</summary>
-        public PersonalWindow()
-            : this( new RegistroClientes(), new ContenedorDatos(), new GestorReparaciones( new List<Reparacion>() ) )
+        public VistaPersonal()
+            : this( new RegistroClientes(), new ContenedorDatos(), new GestorReparaciones( new List<Reparacion>() ), () => { } )
         {
         }
 
-        /// <summary>Crea la ventana sobre los datos de las partes de la fase 1.</summary>
+        /// <summary>Crea la vista sobre los datos de las partes de la fase 1.</summary>
         /// <param name="clientes">Los clientes (parte de Clientes).</param>
         /// <param name="personal">El personal (parte de Personal).</param>
         /// <param name="reparaciones">Las reparaciones (parte de Reparaciones).</param>
-        public PersonalWindow(RegistroClientes clientes, ContenedorDatos personal, GestorReparaciones reparaciones)
+        /// <param name="alCambiar">Lo que hay que hacer cuando cambian los datos.</param>
+        public VistaPersonal(RegistroClientes clientes, ContenedorDatos personal, GestorReparaciones reparaciones, Action alCambiar)
         {
             InitializeComponent();
 
+            this.alCambiar = alCambiar;
             this.clientes = clientes;
             this.personal = personal;
             this.reparaciones = reparaciones;
@@ -45,10 +48,6 @@ namespace Taller.UI {
 
             var dtPersonal = this.GetControl<DataGrid>( "DtPersonal" );
 
-            this.GetControl<MenuItem>( "OpNuevo" ).Click += (_, _) => this.OnNuevo();
-            this.GetControl<MenuItem>( "OpModificar" ).Click += (_, _) => this.OnModificar();
-            this.GetControl<MenuItem>( "OpEliminar" ).Click += (_, _) => this.OnEliminar();
-            this.GetControl<MenuItem>( "OpCerrar" ).Click += (_, _) => this.Close();
             this.GetControl<Button>( "BtNuevo" ).Click += (_, _) => this.OnNuevo();
             this.GetControl<Button>( "BtModificar" ).Click += (_, _) => this.OnModificar();
             this.GetControl<Button>( "BtEliminar" ).Click += (_, _) => this.OnEliminar();
@@ -59,12 +58,17 @@ namespace Taller.UI {
             this.ActualizaPersonal( null );
         }
 
-        /// <summary>Carga el XAML y centra la ventana sobre la principal.</summary>
+        /// <summary>Carga el XAML.</summary>
         void InitializeComponent()
         {
-            this.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             AvaloniaXamlLoader.Load( this );
         }
+
+        /// <summary>
+        /// Obtiene la ventana principal, en la que está incrustada esta vista:
+        /// los diálogos se abren sobre ella.
+        /// </summary>
+        Window Ventana => (Window) TopLevel.GetTopLevel( this )!;
 
         /// <summary>Obtiene el empleado seleccionado en la tabla, o null.</summary>
         Personal? EmpleadoSeleccionado => this.GetControl<DataGrid>( "DtPersonal" ).SelectedItem as Personal;
@@ -75,7 +79,7 @@ namespace Taller.UI {
             var dlg = new PersonaDlg( "Nuevo empleado", null, "", "",
                                       dni => this.personal.ListaPersonal.Any( p => p.Dni == dni ) );
 
-            await dlg.ShowDialog( this );
+            await dlg.ShowDialog( this.Ventana );
 
             if ( dlg.Aceptado ) {
                 CodigoValidacion codigo = this.personal.AñadirPersonal( dlg.Dni, dlg.Nombre, dlg.Email );
@@ -86,7 +90,7 @@ namespace Taller.UI {
                     this.ActualizaPersonal( empleado );
                     this.Informa( $"Empleado {empleado.Nombre} dado de alta." );
                 } else {
-                    await MensajeDlg.Avisa( this, "No se puede dar de alta", Explica( codigo ) );
+                    await MensajeDlg.Avisa( this.Ventana, "No se puede dar de alta", Explica( codigo ) );
                 }
             }
         }
@@ -102,7 +106,7 @@ namespace Taller.UI {
             }
 
             var dlg = new PersonaDlg( "Modificar empleado", empleado.Dni, empleado.Nombre, empleado.Email, _ => false );
-            await dlg.ShowDialog( this );
+            await dlg.ShowDialog( this.Ventana );
 
             if ( dlg.Aceptado ) {
                 CodigoValidacion codigo = this.personal.ActualizarPersonal( empleado.Dni, dlg.Nombre, dlg.Email );
@@ -113,7 +117,7 @@ namespace Taller.UI {
                 }
                 else
                 if ( codigo != CodigoValidacion.PersonalModificationSameValues ) {
-                    await MensajeDlg.Avisa( this, "No se puede modificar", Explica( codigo ) );
+                    await MensajeDlg.Avisa( this.Ventana, "No se puede modificar", Explica( codigo ) );
                 }
             }
         }
@@ -135,7 +139,7 @@ namespace Taller.UI {
             string aviso = numReparaciones == 0 ? ""
                          : $"\nSus {numReparaciones} reparación(es) quedarán sin trabajador asignado.";
 
-            if ( await MensajeDlg.Pregunta( this, "Eliminar empleado",
+            if ( await MensajeDlg.Pregunta( this.Ventana, "Eliminar empleado",
                                             $"¿Eliminar a {empleado.Nombre} ({empleado.Dni})?{aviso}" ) )
             {
                 CodigoValidacion codigo = this.personal.EliminarPersonal( empleado.Dni );
@@ -144,7 +148,7 @@ namespace Taller.UI {
                     this.ActualizaPersonal( null );
                     this.Informa( $"Empleado {empleado.Nombre} eliminado." );
                 } else {
-                    await MensajeDlg.Avisa( this, "No se puede eliminar", Explica( codigo ) );
+                    await MensajeDlg.Avisa( this.Ventana, "No se puede eliminar", Explica( codigo ) );
                 }
             }
         }
@@ -258,11 +262,15 @@ namespace Taller.UI {
             return toret;
         }
 
-        /// <summary>Muestra un mensaje en la barra inferior.</summary>
+        /// <summary>
+        /// Muestra un mensaje en la barra inferior y avisa a la ventana principal,
+        /// porque los datos pueden haber cambiado.
+        /// </summary>
         /// <param name="mensaje">El mensaje.</param>
         void Informa(string mensaje)
         {
             this.GetControl<Label>( "LblInfo" ).Content = mensaje;
+            this.alCambiar();
         }
 
         /// <summary>Los clientes (parte de Clientes).</summary>
@@ -273,5 +281,8 @@ namespace Taller.UI {
 
         /// <summary>Las reparaciones (parte de Reparaciones).</summary>
         readonly GestorReparaciones reparaciones;
+
+        /// <summary>Lo que hay que hacer cuando cambian los datos (actualizar el resumen).</summary>
+        readonly Action alCambiar;
     }
 }

@@ -1,0 +1,54 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TallerApp.App"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Colores de las vistas: Avalonia usa los de "Light" o los de "Dark"
+                 según el tema del sistema. Las vistas los usan con {DynamicResource ...} -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="FondoCabecera" Color="#F1F5F9"/>
+                    <SolidColorBrush x:Key="FondoPagina" Color="#F4F6F9"/>
+                    <SolidColorBrush x:Key="FondoTarjeta" Color="White"/>
+                    <SolidColorBrush x:Key="TextoTitulo" Color="#1E293B"/>
+                    <SolidColorBrush x:Key="TextoSeccion" Color="#334155"/>
+                    <SolidColorBrush x:Key="TextoSecundario" Color="#64748B"/>
+                    <SolidColorBrush x:Key="TextoError" Color="Red"/>
+                    <SolidColorBrush x:Key="FondoMiniGrafico" Color="#F8FAFC"/>
+                    <SolidColorBrush x:Key="BordeMiniGrafico" Color="#E2E8F0"/>
+                    <SolidColorBrush x:Key="TextoMiniGrafico" Color="#0F172A"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="FondoCabecera" Color="#0F172A"/>
+                    <SolidColorBrush x:Key="FondoPagina" Color="#0F172A"/>
+                    <SolidColorBrush x:Key="FondoTarjeta" Color="#1E293B"/>
+                    <SolidColorBrush x:Key="TextoTitulo" Color="#F1F5F9"/>
+                    <SolidColorBrush x:Key="TextoSeccion" Color="#CBD5E1"/>
+                    <SolidColorBrush x:Key="TextoSecundario" Color="#94A3B8"/>
+                    <SolidColorBrush x:Key="TextoError" Color="#F87171"/>
+                    <SolidColorBrush x:Key="FondoMiniGrafico" Color="#0F172A"/>
+                    <SolidColorBrush x:Key="BordeMiniGrafico" Color="#334155"/>
+                    <SolidColorBrush x:Key="TextoMiniGrafico" Color="#F1F5F9"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+            <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+            <StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml"/>
+
+        <!-- Cabeceras de las tablas con los colores de las vistas
+             (las del tema del DataGrid son negras en el tema oscuro) -->
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource FondoCabecera}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextoSeccion}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+    </Application.Styles>
+</Application>

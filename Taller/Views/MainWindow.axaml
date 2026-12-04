@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TallerApp.MainWindow"
+        Title="Gestión Integral del Taller"
+        Width="1024" Height="768"
+        Background="{DynamicResource FondoPagina}">
+
+    <SplitView Name="MenuLateral" IsPaneOpen="True" DisplayMode="CompactInline" OpenPaneLength="220" CompactPaneLength="50">
+
+        <SplitView.Pane>
+            <StackPanel Background="#1E293B" Spacing="5" >
+                <Button Name="BtnToggle" Content="☰" FontSize="20" Background="Transparent" Foreground="White" Margin="0,0,0,20"/>
+
+                <Button Name="BtnClientes" Content="👥 Clientes" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10"/>
+                <Button Name="BtnCoches" Content="🚗 Coches" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10"/>
+                <Button Name="BtnPersonal" Content="👨‍🔧 Personal" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10"/>
+                <Button Name="BtnReparaciones" Content="🔧 Reparaciones" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10"/>
+                <Button Name="BtnGraficos" Content="📊 Gráficos" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10"/>
+                <Button Name="BtnGuardar" Content="💾 Guardar" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10" Margin="0,20,0,0"/>
+            </StackPanel>
+        </SplitView.Pane>
+
+        <SplitView.Content>
+            <DockPanel>
+                <!-- Resumen de los datos y avisos (carga, guardado) -->
+                <TextBlock DockPanel.Dock="Bottom" Name="LblResumen" Margin="20,0,20,10" Foreground="{DynamicResource TextoSecundario}" TextWrapping="Wrap"/>
+
+                <Border Background="{DynamicResource FondoTarjeta}" Margin="15" CornerRadius="8" BoxShadow="0 4 12 0 #15000000">
+                    <ContentControl Name="AreaContenido" Margin="20"/>
+                </Border>
+            </DockPanel>
+        </SplitView.Content>
+
+    </SplitView>
+</Window>

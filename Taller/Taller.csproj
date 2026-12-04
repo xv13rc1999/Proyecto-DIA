@@ -6,6 +6,7 @@
     <!-- Las partes de Coches y Reparaciones usan los using implícitos -->
     <ImplicitUsings>enable</ImplicitUsings>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>

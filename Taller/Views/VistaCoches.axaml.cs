@@ -1,37 +1,35 @@
-namespace Taller.UI {
+namespace TallerApp {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using Avalonia.Controls;
     using Avalonia.Markup.Xaml;
 
-    using Core;
-    using Core.Coches;
+    using Taller.Core;
+    using Taller.Core.Coches;
 
 
     /// <summary>
     /// Gestión de coches: altas, bajas y modificaciones, con un filtro en vivo.
     /// Las operaciones y el filtro los hace <see cref="GestorCoches"/> (parte de Coches).
     /// </summary>
-    public partial class CochesWindow: Window {
+    public partial class VistaCoches: UserControl {
         /// <summary>Constructor sin parámetros, exigido por Avalonia.</summary>
-        public CochesWindow()
-            : this( new GestorCoches() )
+        public VistaCoches()
+            : this( new GestorCoches(), () => { } )
         {
         }
 
-        /// <summary>Crea la ventana sobre los coches.</summary>
+        /// <summary>Crea la vista sobre los coches.</summary>
         /// <param name="coches">Los coches (parte de Coches).</param>
-        public CochesWindow(GestorCoches coches)
+        /// <param name="alCambiar">Lo que hay que hacer cuando cambian los datos.</param>
+        public VistaCoches(GestorCoches coches, Action alCambiar)
         {
             InitializeComponent();
 
+            this.alCambiar = alCambiar;
             this.coches = coches;
 
-            this.GetControl<MenuItem>( "OpNuevo" ).Click += (_, _) => this.OnNuevo();
-            this.GetControl<MenuItem>( "OpModificar" ).Click += (_, _) => this.OnModificar();
-            this.GetControl<MenuItem>( "OpEliminar" ).Click += (_, _) => this.OnEliminar();
-            this.GetControl<MenuItem>( "OpCerrar" ).Click += (_, _) => this.Close();
             this.GetControl<Button>( "BtNuevo" ).Click += (_, _) => this.OnNuevo();
             this.GetControl<Button>( "BtModificar" ).Click += (_, _) => this.OnModificar();
             this.GetControl<Button>( "BtEliminar" ).Click += (_, _) => this.OnEliminar();
@@ -41,12 +39,17 @@ namespace Taller.UI {
             this.ActualizaCoches( null );
         }
 
-        /// <summary>Carga el XAML y centra la ventana sobre la principal.</summary>
+        /// <summary>Carga el XAML.</summary>
         void InitializeComponent()
         {
-            this.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             AvaloniaXamlLoader.Load( this );
         }
+
+        /// <summary>
+        /// Obtiene la ventana principal, en la que está incrustada esta vista:
+        /// los diálogos se abren sobre ella.
+        /// </summary>
+        Window Ventana => (Window) TopLevel.GetTopLevel( this )!;
 
         /// <summary>Obtiene el coche seleccionado en la tabla, o null.</summary>
         Coche? CocheSeleccionado => this.GetControl<DataGrid>( "DtCoches" ).SelectedItem as Coche;
@@ -56,7 +59,7 @@ namespace Taller.UI {
         {
             var dlg = new CocheDlg( null, mat => this.coches.Contiene( mat ) );
 
-            await dlg.ShowDialog( this );
+            await dlg.ShowDialog( this.Ventana );
 
             if ( dlg.Aceptado ) {
                 try {
@@ -65,7 +68,7 @@ namespace Taller.UI {
                     this.ActualizaCoches( coche );
                     this.Informa( $"Coche {coche.Matricula} dado de alta." );
                 } catch(Exception exc) when ( exc is ArgumentException || exc is InvalidOperationException ) {
-                    await MensajeDlg.Avisa( this, "No se puede dar de alta", exc.Message );
+                    await MensajeDlg.Avisa( this.Ventana, "No se puede dar de alta", exc.Message );
                 }
             }
         }
@@ -81,7 +84,7 @@ namespace Taller.UI {
             }
 
             var dlg = new CocheDlg( coche, mat => this.coches.Contiene( mat ) );
-            await dlg.ShowDialog( this );
+            await dlg.ShowDialog( this.Ventana );
 
             if ( dlg.Aceptado ) {
                 try {
@@ -89,7 +92,7 @@ namespace Taller.UI {
                     this.ActualizaCoches( coche );
                     this.Informa( $"Coche {coche.Matricula} modificado." );
                 } catch(Exception exc) when ( exc is ArgumentException || exc is InvalidOperationException ) {
-                    await MensajeDlg.Avisa( this, "No se puede modificar", exc.Message );
+                    await MensajeDlg.Avisa( this.Ventana, "No se puede modificar", exc.Message );
                 }
             }
         }
@@ -104,7 +107,7 @@ namespace Taller.UI {
                 return;
             }
 
-            if ( await MensajeDlg.Pregunta( this, "Eliminar coche", $"¿Eliminar el coche {coche}?" ) ) {
+            if ( await MensajeDlg.Pregunta( this.Ventana, "Eliminar coche", $"¿Eliminar el coche {coche}?" ) ) {
                 this.coches.Elimina( coche.Matricula );
                 this.ActualizaCoches( null );
                 this.Informa( $"Coche {coche.Matricula} eliminado." );
@@ -129,14 +132,21 @@ namespace Taller.UI {
             this.Informa( $"{coches.Count} de {this.coches.Count} coche(s)." );
         }
 
-        /// <summary>Muestra un mensaje en la barra inferior.</summary>
+        /// <summary>
+        /// Muestra un mensaje en la barra inferior y avisa a la ventana principal,
+        /// porque los datos pueden haber cambiado.
+        /// </summary>
         /// <param name="mensaje">El mensaje.</param>
         void Informa(string mensaje)
         {
             this.GetControl<Label>( "LblInfo" ).Content = mensaje;
+            this.alCambiar();
         }
 
         /// <summary>Los coches (parte de Coches).</summary>
         readonly GestorCoches coches;
+
+        /// <summary>Lo que hay que hacer cuando cambian los datos (actualizar el resumen).</summary>
+        readonly Action alCambiar;
     }
 }
