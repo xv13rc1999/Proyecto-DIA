@@ -2,7 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="TallerApp.VistaReparaciones"
              Background="{DynamicResource FondoPagina}"
-             FontFamily="Segoe UI, Arial, sans-serif">
+             FontFamily="Segoe UI, Arial, sans-serif"
+             MinHeight="680">
+    <!-- MinHeight: altura a la que caben bien todas las filas; si la ventana
+         es más baja, la ventana principal muestra una barra de desplazamiento -->
 
     <UserControl.Styles>
         <!-- Botones de acción, con el mismo aspecto que los de Estadísticas -->

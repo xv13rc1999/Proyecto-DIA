@@ -41,6 +41,9 @@ public partial class MainWindow : Window
         this.GetControl<Button>("BtnReparaciones").Click += (_, _) => CambiarVista(new VistaReparaciones(this.clientes, this.personal, this.reparaciones, this.ActualizaResumen));
         this.GetControl<Button>("BtnGraficos").Click += (_, _) => CambiarVista(new Estadisticas(this.reparaciones));
 
+        // Al cambiar el tamaño de la ventana, la vista se ajusta al nuevo alto
+        this.GetControl<ScrollViewer>("ScrollContenido").SizeChanged += (_, _) => AjustaAltura();
+
         // Guardar: con el botón y, automáticamente, al cerrar
         this.GetControl<Button>("BtnGuardar").Click += (_, _) => this.OnGuardar();
         this.Closing += (_, _) => this.OnCerrando();
@@ -58,8 +61,30 @@ public partial class MainWindow : Window
     {
         var areaContenido = this.GetControl<ContentControl>("AreaContenido");
         areaContenido.Content = nuevaVista;
+        AjustaAltura();
 
         this.ActualizaResumen();
+    }
+
+    /// <summary>
+    /// Ajusta la altura de la vista: ocupa todo el alto disponible,
+    /// pero nunca menos que su altura mínima (MinHeight). Si no cabe,
+    /// el ScrollViewer muestra la barra de desplazamiento.
+    /// </summary>
+    private void AjustaAltura()
+    {
+        var scroll = this.GetControl<ScrollViewer>("ScrollContenido");
+        var areaContenido = this.GetControl<ContentControl>("AreaContenido");
+        double minimo = (areaContenido.Content as Control)?.MinHeight ?? 0;
+        double disponible = scroll.Bounds.Height - areaContenido.Margin.Top - areaContenido.Margin.Bottom;
+
+        // Al arrancar aún no tiene tamaño: se ajustará cuando lo tenga (SizeChanged)
+        if (scroll.Bounds.Height <= 0)
+        {
+            return;
+        }
+
+        areaContenido.Height = Math.Max(minimo, Math.Max(disponible, 0));
     }
 
     /// <summary>
