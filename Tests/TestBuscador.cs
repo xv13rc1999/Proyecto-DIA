@@ -173,7 +173,7 @@ namespace Tests {
         RegistroClientes? clientes;
 
         /// <summary>El personal de cada test.</summary>
-        ContenedorDatos? personal;
+        GestorPersonal? personal;
 
         /// <summary>Las reparaciones de cada test.</summary>
         GestorReparaciones? reparaciones;

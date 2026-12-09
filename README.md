@@ -32,7 +32,7 @@ Taller/
 ├── Core/
 │   ├── Clientes/          Parte de Clientes:   Cliente, RegistroClientes
 │   ├── Coches/            Parte de Coches:     Coche, GestorCoches
-│   ├── Personal/          Parte de Personal:   Persona, Personal, ContenedorDatos
+│   ├── Personal/          Parte de Personal:   Persona, Personal, GestorPersonal
 │   ├── Reparaciones/      Parte de Reparaciones: Reparacion, EstadoReparacion,
 │   │                                         GestorReparaciones, XmlRepository
 │   └── Busquedas/         Parte de Búsquedas:  Buscador, FiltroReparaciones, enumerados
@@ -59,9 +59,9 @@ taller.xml                 Datos de demostración
   para probar su parte (sus clases falsas) se han eliminado:
   `Clases_Apoyo` de Reparaciones, los `Cliente`, `Reparacion` y `Registro*` de Personal,
   y la `Reparacion` de prueba de Estadísticas.
-- **La ventana principal** crea una sola vez `RegistroClientes`, `ContenedorDatos`,
+- **La ventana principal** crea una sola vez `RegistroClientes`, `GestorPersonal`,
   `GestorCoches` y `GestorReparaciones`, y pasa a cada vista los que necesita.
-  `ContenedorDatos` y `GestorReparaciones` comparten la misma lista de reparaciones.
+  `GestorPersonal` y `GestorReparaciones` comparten la misma lista de reparaciones.
   Las búsquedas crean un `Buscador` con los datos actuales.
 - **Un único XML** (lo carga y lo guarda la ventana principal). Cada parte se guarda con su propio mecanismo:
   - Clientes y Coches con su `ToXml()`.
@@ -82,7 +82,7 @@ Todos los cambios son menores. Se pueden ver comparando con la fase 1.
 | --- | --- |
 | Clientes | Eliminado el campo `root` de `RegistroClientes`, que no se usaba. `Nombre` y `Email` con `set`, para modificar un cliente sin romper sus reparaciones. El constructor de `RegistroClientes` ya no lee `clientes.xml` (lo hacía con `XmlSerializer`, que no podía crear un `Cliente`). Nuevo `RegistroClientes.FromXml()`, el inverso de su `ToXml()`. |
 | Coches | `GestorCoches.Guarda()` separado en `ToXml()` + guardar, y `Recupera(XElement)` además de `Recupera(fichero)`, para guardar dentro del XML único. `Coche` y las pruebas, sin cambios. |
-| Personal | `ContenedorDatos` usa la `Reparacion` real: renombrados `Empleado` → `TrabajadorEncargado`, `FechaInicio/Fin` → `FechaInicial/Final`, y al recrear una reparación conserva su `Id` y su `Estado`. Corregidos tres errores: `EliminarPersonal` comparaba un `Personal` con un DNI, `ActualizarPersonal` buscaba el email repetido solo en la misma persona y comparaba una lista con un asunto. `ActualizarPersonal` modifica el mismo objeto en vez de sustituirlo, para que sus reparaciones lo sigan viendo. |
+| Personal | `GestorPersonal` usa la `Reparacion` real: renombrados `Empleado` → `TrabajadorEncargado`, `FechaInicio/Fin` → `FechaInicial/Final`, y al recrear una reparación conserva su `Id` y su `Estado`. Corregidos tres errores: `EliminarPersonal` comparaba un `Personal` con un DNI, `ActualizarPersonal` buscaba el email repetido solo en la misma persona y comparaba una lista con un asunto. `ActualizarPersonal` modifica el mismo objeto en vez de sustituirlo, para que sus reparaciones lo sigan viendo. |
 | Reparaciones | Usa el `Cliente` y el `Personal` reales, en lugar de sus clases de apoyo. `TrabajadorEncargado` admite `null`, porque Personal deja sin trabajador las reparaciones al eliminar un empleado. Para el XML, `Cliente` y `TrabajadorEncargado` llevan `[XmlIgnore]` y se guardan `DniCliente`/`DniTrabajador`. Nuevo constructor `GestorReparaciones(List<Reparacion>)` para trabajar sobre los datos del XML único. |
 | Búsquedas | `Buscador` usa los nombres reales: `Personal`, `TrabajadorEncargado`, `FechaInicial`, `Estado`. `Coincide()` recibe DNI, nombre y email, porque `Cliente` y `Personal` ya no comparten clase base. |
 | Estadísticas | La vista `Estadisticas` de la propuesta de unión, con `ObtenerDatosDePrueba()` y su `Reparacion` de prueba sustituidos por las reparaciones reales (`r.NombreCliente` → `r.Cliente.Nombre`). Ejes de categorías de arriba abajo y gráficos visibles al abrir la vista. |

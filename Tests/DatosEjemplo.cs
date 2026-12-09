@@ -12,7 +12,7 @@ namespace Tests {
     /// siempre de los mismos datos, sin depender de ningún archivo.
     /// Son los mismos que los del taller.xml de demostración.
     /// Se dan de alta con las operaciones de cada parte (RegistroClientes,
-    /// ContenedorDatos y GestorReparaciones).
+    /// GestorPersonal y GestorReparaciones).
     /// </summary>
     public static class DatosEjemplo {
         /// <summary>
@@ -22,13 +22,13 @@ namespace Tests {
         /// <param name="clientes">Los clientes creados.</param>
         /// <param name="personal">El personal creado.</param>
         /// <param name="reparaciones">Las reparaciones creadas.</param>
-        public static void Crea(out RegistroClientes clientes, out ContenedorDatos personal,
+        public static void Crea(out RegistroClientes clientes, out GestorPersonal personal,
                                 out GestorReparaciones reparaciones)
         {
             var listaReparaciones = new List<Reparacion>();
 
             clientes = new RegistroClientes();
-            personal = new ContenedorDatos( new List<Personal>(), listaReparaciones, new List<Cliente>() );
+            personal = new GestorPersonal( new List<Personal>(), listaReparaciones, new List<Cliente>() );
             reparaciones = new GestorReparaciones( listaReparaciones );
 
             var c1 = new Cliente( "11111111H", "Ana Pérez López", "ana@correo.com" );

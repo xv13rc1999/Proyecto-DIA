@@ -19,7 +19,7 @@ namespace TallerApp {
     public partial class ReparacionDlg: Window {
         /// <summary>Constructor sin parámetros, exigido por Avalonia.</summary>
         public ReparacionDlg()
-            : this( new RegistroClientes(), new ContenedorDatos(), null, null )
+            : this( new RegistroClientes(), new GestorPersonal(), null, null )
         {
         }
 
@@ -28,7 +28,7 @@ namespace TallerApp {
         /// <param name="personal">El personal que se ofrece (parte de Personal).</param>
         /// <param name="reparacion">La reparación a modificar, o null para un alta.</param>
         /// <param name="clientePorDefecto">En un alta, el cliente ya elegido (o null).</param>
-        public ReparacionDlg(RegistroClientes clientes, ContenedorDatos personal, Reparacion? reparacion, Cliente? clientePorDefecto)
+        public ReparacionDlg(RegistroClientes clientes, GestorPersonal personal, Reparacion? reparacion, Cliente? clientePorDefecto)
         {
             InitializeComponent();
 

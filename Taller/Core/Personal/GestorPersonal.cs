@@ -5,7 +5,7 @@ using Proyecto.Core.Models; // Reparacion (parte de Reparaciones)
 
 namespace Taller.Core;
 
-public class ContenedorDatos{
+public class GestorPersonal{
 
     private List<Personal> _listaPersonal;
     private List<Reparacion> _listaReparaciones;
@@ -15,14 +15,14 @@ public class ContenedorDatos{
     public IReadOnlyList<Reparacion> ListaReparaciones => _listaReparaciones;
     public IReadOnlyList<Cliente> ListaClientes => _listaClientes;
 
-    public ContenedorDatos()
+    public GestorPersonal()
     {
         this._listaPersonal = [];
         this._listaReparaciones = [];
         this._listaClientes = [];
     }
     
-    public ContenedorDatos(List<Personal> personal, List<Reparacion> reparaciones, List<Cliente> clientes)
+    public GestorPersonal(List<Personal> personal, List<Reparacion> reparaciones, List<Cliente> clientes)
     {
         this._listaPersonal = personal;
         this._listaReparaciones = reparaciones;

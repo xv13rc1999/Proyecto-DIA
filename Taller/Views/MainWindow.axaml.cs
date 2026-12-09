@@ -135,7 +135,7 @@ public partial class MainWindow : Window
         }
 
         // Personal y Reparaciones comparten la misma lista de reparaciones
-        this.personal = new ContenedorDatos(listaPersonal, listaReparaciones, new List<Cliente>());
+        this.personal = new GestorPersonal(listaPersonal, listaReparaciones, new List<Cliente>());
         this.reparaciones = new GestorReparaciones(listaReparaciones);
     }
 
@@ -241,7 +241,7 @@ public partial class MainWindow : Window
     private GestorCoches coches = new GestorCoches();
 
     /// <summary>El personal (parte de Personal).</summary>
-    private ContenedorDatos personal = new ContenedorDatos();
+    private GestorPersonal personal = new GestorPersonal();
 
     /// <summary>Las reparaciones (parte de Reparaciones).</summary>
     private GestorReparaciones reparaciones = new GestorReparaciones(new List<Reparacion>());

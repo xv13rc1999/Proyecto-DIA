@@ -16,14 +16,14 @@ namespace TallerApp {
     /// <summary>
     /// Gestión de personal: altas, bajas y modificaciones, con la búsqueda
     /// integrada encima de la tabla (parte de Búsquedas).
-    /// Las operaciones las hace <see cref="ContenedorDatos"/> (parte de Personal).
+    /// Las operaciones las hace <see cref="GestorPersonal"/> (parte de Personal).
     /// Al seleccionar un empleado se ven sus reparaciones asignadas (sus tickets),
     /// que es la consulta que pide el enunciado.
     /// </summary>
     public partial class VistaPersonal: UserControl {
         /// <summary>Constructor sin parámetros, exigido por Avalonia.</summary>
         public VistaPersonal()
-            : this( new RegistroClientes(), new ContenedorDatos(), new GestorReparaciones( new List<Reparacion>() ), () => { } )
+            : this( new RegistroClientes(), new GestorPersonal(), new GestorReparaciones( new List<Reparacion>() ), () => { } )
         {
         }
 
@@ -32,7 +32,7 @@ namespace TallerApp {
         /// <param name="personal">El personal (parte de Personal).</param>
         /// <param name="reparaciones">Las reparaciones (parte de Reparaciones).</param>
         /// <param name="alCambiar">Lo que hay que hacer cuando cambian los datos.</param>
-        public VistaPersonal(RegistroClientes clientes, ContenedorDatos personal, GestorReparaciones reparaciones, Action alCambiar)
+        public VistaPersonal(RegistroClientes clientes, GestorPersonal personal, GestorReparaciones reparaciones, Action alCambiar)
         {
             InitializeComponent();
 
@@ -124,7 +124,7 @@ namespace TallerApp {
 
         /// <summary>
         /// Elimina el empleado seleccionado. Sus reparaciones quedan
-        /// sin trabajador asignado (así lo hace ContenedorDatos).
+        /// sin trabajador asignado (así lo hace GestorPersonal).
         /// </summary>
         async void OnEliminar()
         {
@@ -225,7 +225,7 @@ namespace TallerApp {
             this.ActualizaPersonal( null );
         }
 
-        /// <summary>Traduce un código de ContenedorDatos a un mensaje para el usuario.</summary>
+        /// <summary>Traduce un código de GestorPersonal a un mensaje para el usuario.</summary>
         /// <param name="codigo">El código devuelto.</param>
         /// <returns>El mensaje.</returns>
         static string Explica(CodigoValidacion codigo)
@@ -277,7 +277,7 @@ namespace TallerApp {
         readonly RegistroClientes clientes;
 
         /// <summary>El personal (parte de Personal).</summary>
-        readonly ContenedorDatos personal;
+        readonly GestorPersonal personal;
 
         /// <summary>Las reparaciones (parte de Reparaciones).</summary>
         readonly GestorReparaciones reparaciones;

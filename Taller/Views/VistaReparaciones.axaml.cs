@@ -21,7 +21,7 @@ namespace TallerApp {
     public partial class VistaReparaciones: UserControl {
         /// <summary>Constructor sin parámetros, exigido por Avalonia.</summary>
         public VistaReparaciones()
-            : this( new RegistroClientes(), new ContenedorDatos(), new GestorReparaciones( new List<Reparacion>() ), () => { } )
+            : this( new RegistroClientes(), new GestorPersonal(), new GestorReparaciones( new List<Reparacion>() ), () => { } )
         {
         }
 
@@ -30,7 +30,7 @@ namespace TallerApp {
         /// <param name="personal">El personal (parte de Personal).</param>
         /// <param name="reparaciones">Las reparaciones (parte de Reparaciones).</param>
         /// <param name="alCambiar">Lo que hay que hacer cuando cambian los datos.</param>
-        public VistaReparaciones(RegistroClientes clientes, ContenedorDatos personal, GestorReparaciones reparaciones, Action alCambiar)
+        public VistaReparaciones(RegistroClientes clientes, GestorPersonal personal, GestorReparaciones reparaciones, Action alCambiar)
         {
             InitializeComponent();
 
@@ -223,7 +223,7 @@ namespace TallerApp {
         readonly RegistroClientes clientes;
 
         /// <summary>El personal (parte de Personal).</summary>
-        readonly ContenedorDatos personal;
+        readonly GestorPersonal personal;
 
         /// <summary>Las reparaciones (parte de Reparaciones).</summary>
         readonly GestorReparaciones reparaciones;
