@@ -9,24 +9,20 @@ public class GestorPersonal{
 
     private List<Personal> _listaPersonal;
     private List<Reparacion> _listaReparaciones;
-    private List<Cliente> _listaClientes;
 
     public IReadOnlyList<Personal> ListaPersonal => _listaPersonal;
     public IReadOnlyList<Reparacion> ListaReparaciones => _listaReparaciones;
-    public IReadOnlyList<Cliente> ListaClientes => _listaClientes;
 
     public GestorPersonal()
     {
         this._listaPersonal = [];
         this._listaReparaciones = [];
-        this._listaClientes = [];
     }
     
-    public GestorPersonal(List<Personal> personal, List<Reparacion> reparaciones, List<Cliente> clientes)
+    public GestorPersonal(List<Personal> personal, List<Reparacion> reparaciones)
     {
         this._listaPersonal = personal;
         this._listaReparaciones = reparaciones;
-        this._listaClientes = clientes;
     }
 
     public CodigoValidacion AñadirPersonal(string dni, string nombre, string email, List<string>? reparacionesAsignadas = null)

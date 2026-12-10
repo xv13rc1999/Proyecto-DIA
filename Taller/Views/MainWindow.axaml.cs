@@ -135,7 +135,7 @@ public partial class MainWindow : Window
         }
 
         // Personal y Reparaciones comparten la misma lista de reparaciones
-        this.personal = new GestorPersonal(listaPersonal, listaReparaciones, new List<Cliente>());
+        this.personal = new GestorPersonal(listaPersonal, listaReparaciones);
         this.reparaciones = new GestorReparaciones(listaReparaciones);
     }
 
