@@ -28,7 +28,7 @@ namespace Tests {
             var listaReparaciones = new List<Reparacion>();
 
             clientes = new RegistroClientes();
-            personal = new GestorPersonal( new List<Personal>(), listaReparaciones, new List<Cliente>() );
+            personal = new GestorPersonal( new List<Personal>(), listaReparaciones);
             reparaciones = new GestorReparaciones( listaReparaciones );
 
             var c1 = new Cliente( "11111111H", "Ana Pérez López", "ana@correo.com" );
